@@ -1,7 +1,7 @@
 % Long resume. Build locally with: npm run pdf:resume
 \documentclass[10pt,letterpaper]{article}
 
-\usepackage[letterpaper,top=17mm,bottom=16mm,left=19mm,right=19mm]{geometry}
+\usepackage[letterpaper,top=14mm,bottom=13mm,left=19mm,right=19mm]{geometry}
 \input{tools/kevin-blaue-resume-style.tex}
 
 \hypersetup{
@@ -17,7 +17,7 @@
 
 \vspace{3mm}
 \fontsize{10pt}{12.4pt}\selectfont
-Backend and Cloud Software Developer with 6+ years of software development experience, including nearly 4 years full-time, and 3+ years building and operating production serverless systems on AWS. Hands-on with AWS AppSync and GraphQL (JavaScript resolvers), DynamoDB data modeling with GSIs, AWS CDK with custom constructs, and multi-account Dev/QA/Prod delivery through GitHub Actions. Experienced in identity (Auth0/OIDC), observability (Datadog, CloudWatch), and cross-team delivery, including owning freenet's first Backend for Frontend from architecture through handover, and contributing to Fielmann's first central store for refraction data from in-store eye-testing devices.
+Backend and API Developer with 6+ years of software development experience, including nearly 4 years full-time, building, securing and operating production APIs (REST and GraphQL) behind API gateways, mostly on AWS. Hands-on with AWS AppSync and GraphQL (JavaScript resolvers), DynamoDB data modeling with GSIs, AWS CDK with custom constructs, and multi-account Dev/QA/Prod delivery through GitHub Actions. Experienced in identity (Auth0/OIDC), observability (Datadog, CloudWatch), and cross-team delivery, including owning freenet's first Backend for Frontend from architecture through handover, and contributing to Fielmann's first central store for refraction data from in-store eye-testing devices.
 
 \sectiontitle{Skills}
 \begin{itemize}
@@ -28,8 +28,8 @@ Backend and Cloud Software Developer with 6+ years of software development exper
   \skill{Programming}{TypeScript/JavaScript (Node.js), Python, Java, Kotlin}
   \skill{Frontend}{React/Next.js, Angular}
   \skill{Databases}{DynamoDB (GSI design), PostgreSQL, MySQL, MSSQL, OracleDB, SQLite}
-  \skill{Identity \& Security}{Auth0 (OIDC), AWS IAM, Cognito, penetration test remediation, GDPR-compliant logging}
-  \skill{Monitoring \& Testing}{Datadog, CloudWatch Logs Insights, CloudWatch Synthetics canaries, Sentry, Jest, PyTest, PHPUnit}
+  \skill{API Security}{OAuth 2.0/OIDC (Auth0), scopes and permissions, machine-to-machine auth, JWT, CORS, AWS IAM, Cognito, penetration test remediation, GDPR-compliant logging}
+  \skill{Testing \& Monitoring}{Jest, PyTest, PHPUnit, automated end-to-end test harnesses (CloudWatch Synthetics), Datadog, CloudWatch Logs Insights, Sentry}
   \skill{AI-Assisted Engineering}{Claude Code, GitHub Copilot, Cursor}
 \end{itemize}
 
@@ -39,7 +39,7 @@ Backend and Cloud Software Developer with 6+ years of software development exper
   \item Selected as the department's sole engineering representative in the core Architecture Management Group (\textasciitilde 10 members), contributing to company-wide standards and architecture decisions.
   \item Led technical discovery for and designed the company's first Backend for Frontend (API Gateway, Lambda, TypeScript) for two brands, freenet and Klarmobil, across QA and production; wrote the technical documentation and defended the concept in architecture governance. Designed for tariff-change campaigns reaching up to 500,000 customers.
   \item Worked directly with 2--3 frontend engineers on REST integration, monitoring, deployments, and Cloudflare/DNS routing; independently wrote the Jira stories for the concept, aligned with the frontend team's Product Owner, and enabled the team to own the BFF independently before go-live.
-  \item Worked on the central Auth0-based authentication for end customers of both brands, contributing to the registration flow; worked with JWT scopes and permissions for customer and machine-to-machine access, including token exchange through an internal Secure Token Service, and handled production issue triage in Sentry.
+  \item Worked on the central Auth0-based authentication for end customers of both brands, contributing to the registration flow; contributed features and maintenance to the team's Secure Token Service, hosted serverless on AWS, which exchanged customers' Auth0 tokens for internal JWTs whose scopes controlled service-to-service access, and handled production issue triage in Sentry.
   \item Wrote a resumable Python script on AWS EC2 that backfilled email-verification status for \textasciitilde 4.3 million customer accounts (\textasciitilde 3 million freenet, 1.3 million Klarmobil) on QA and production after a silent migration to Auth0, checkpointing progress so runs could safely resume after interruptions.
 \end{itemize}
 \techstack{AWS, Lambda, API Gateway, EC2, TypeScript, Python, REST, Auth0, Serverless Framework, Cloudflare, Sentry}
@@ -50,7 +50,7 @@ Backend and Cloud Software Developer with 6+ years of software development exper
   \item Contributed to six serverless AWS backends across 18 accounts (Dev, QA, Prod), with substantial contributions to four services and one container-to-Lambda migration; built reusable AWS CDK constructs and deployed infrastructure through GitHub Actions pipelines.
   \item Developed a production GraphQL API on AWS AppSync using JavaScript resolvers -- simple sorting and filtering directly in the resolver, AWS Lambda for complex logic -- secured via OIDC with Auth0 and connected through VPC private connectivity. Helped build the hourly AWS Glue pipeline feeding this consent-gated API, which processed \textasciitilde 1 million Austrian and Swiss store-order records in six months and made in-store purchases visible in customers' online accounts.
   \item Designed DynamoDB data models for production services, using Global Secondary Indexes for additional access patterns (e.g. customer lookup by email alongside customer ID).
-  \item Maintained 150+ CloudWatch Synthetics canary end-to-end tests for one API and designed a retry mechanism for async timing issues, reducing failed test runs that required a manual workflow restart by about 80\% and shortening overall pipeline runtime.
+  \item Maintained an automated end-to-end test harness of 150+ CloudWatch Synthetics canaries for one API and designed a retry mechanism for async timing issues, reducing failed test runs that required a manual workflow restart by about 80\% and shortening overall pipeline runtime.
   \item Introduced Datadog and CloudWatch monitoring across all six backends in QA and production, including dashboards, alerting and incident-response processes, linking metrics with logs for faster incident investigation.
   \item Led the Apple Wallet part of a digital customer card system (Apple/Google Wallet): full pass lifecycle, device registration and update callbacks, CORS and security controls, and synthetic test coverage.
   \item Strengthened quality and security through automated tests, remediating findings from external penetration tests and GDPR-compliant logging; onboarded two engineers and mentored a third through the company buddy program.
